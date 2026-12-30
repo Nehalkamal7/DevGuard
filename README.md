@@ -13,7 +13,7 @@ DevGuard AI is a hybrid static analysis and LLM-assisted code security diagnosti
 
 DevGuard combines three complementary layers of analysis:
 1. **Deterministic Static Rule Engine:** High-throughput client-side heuristic engine scanning for Common Weakness Enumerations (CWEs) including CWE-89 (SQL Injection), CWE-78 (Command Injection via `shell=True`), CWE-502 (Insecure `pickle` Deserialization), and CWE-798 (Hardcoded Secrets).
-2. **Generative Context Audit:** Deep semantic audit powered by Google Generative AI (Gemini 3.8 Flash) to detect contextual flaws across multi-line scopes, including path traversal (`os.path.join`), unprotected API endpoints, and production debug modes.
+2. **Generative Context Audit:** Deep semantic audit powered by Google Generative AI (Gemini 2.5 Flash) to detect contextual flaws across multi-line scopes, including path traversal (`os.path.join`), unprotected API endpoints, and production debug modes.
 3. **Domain-Specific SLM (LoRA Adapter):** Fine-tuned `Qwen2.5-Coder-1.5B-Instruct` using 4-bit QLoRA on curated secure-coding instructions, hosted directly on the Hugging Face Hub.
 
 ## Key Features
@@ -27,7 +27,7 @@ DevGuard combines three complementary layers of analysis:
 
 ## Tech Stack
 - **Frontend / Engine:** HTML5, CSS3 (Enterprise Dark UI), Vanilla JavaScript (ES6+)
-- **LLM / APIs:** Google Gemini 3.8 Flash REST API
+- **LLM / APIs:** Google Gemini 2.5 Flash REST API
 - **Model Fine-Tuning:** PyTorch, Hugging Face `transformers`, `peft` (QLoRA), `bitsandbytes`, `trl`
 - **Deployment:** Hugging Face Spaces (Static SDK)
 
