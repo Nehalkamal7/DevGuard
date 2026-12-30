@@ -316,7 +316,11 @@
     <div class="card">
       <div class="card-header">
         <h2>Source Buffer</h2>
-        <span class="badge">Python</span>
+        <select id="langSelect" style="background:var(--bg-base);border:1px solid var(--border);color:var(--text-main);border-radius:4px;padding:2px 8px;font-size:11px;font-family:var(--font-code);text-transform:uppercase;">
+          <option value="python">Python</option>
+          <option value="js">JS / TS</option>
+          <option value="php">PHP</option>
+        </select>
       </div>
       <div class="card-body">
         <textarea id="code" spellcheck="false" placeholder="# Insert Python code for evaluation..."></textarea>
@@ -505,6 +509,30 @@ function runRegexEngine(src) {
       regex: /open\s*\(.*os\.path\.join\s*\(/,
       desc: "Unchecked path joining may permit directory traversal attacks.",
       fix: "Resolve absolute paths and ensure target paths remain within the intended base directory."
+    },
+    {
+      id: "CWE-79",
+      severity: "HIGH",
+      title: "DOM XSS Sink",
+      regex: /(\.innerHTML\s*=|dangerouslySetInnerHTML|document\.write\s*\()/,
+      desc: "Direct HTML injection into the DOM enables Cross-Site Scripting (XSS) if input is untrusted.",
+      fix: "Use textContent, escape HTML entities, or sanitize with DOMPurify."
+    },
+    {
+      id: "CWE-78",
+      severity: "HIGH",
+      title: "Shell Execution Risk (JS/PHP)",
+      regex: /(child_process\.exec|shell_exec|passthru|system)\s*\(/,
+      desc: "Executing dynamic shell commands can lead to Remote Code Execution.",
+      fix: "Use execFile/spawn with an argument array or strict input allowlisting."
+    },
+    {
+      id: "CWE-94",
+      severity: "HIGH",
+      title: "Unsafe Dynamic Code Execution (JS/PHP)",
+      regex: /(new\s+Function\s*\(|\bpreg_replace\s*\([^)]*\/e|\bunserialize\s*\()/,
+      desc: "Dynamic function compilation or untrusted deserialization enables arbitrary code execution.",
+      fix: "Replace with static logic, JSON.parse, or safe parsers."
     }
   ];
 
