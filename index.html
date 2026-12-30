@@ -328,7 +328,11 @@
 
         <div class="button-group" style="margin-top: 14px;">
           <button id="scanBtn" style="flex: 1;">Run Rule Scan</button>
+          <button id="demoAiBtn" style="flex: 1;">Demo AI Audit (No Key)</button>
           <button id="aiScanBtn" class="primary" style="flex: 1;">Run AI Deep Audit</button>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: var(--text-muted);">
+          Fine-tuned companion SLM: <a href="https://huggingface.co/nehalkamal7/devguard-qwen-1.5b-security" target="_blank" rel="noopener" style="color: var(--border-focus); text-decoration: none;">nehalkamal7/devguard-qwen-1.5b-security (Qwen2.5-Coder-1.5B QLoRA)</a>
         </div>
       </div>
     </div>
@@ -558,6 +562,39 @@ function escape(str) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
 }
+
+// Sample AI / SLM Deep Audit (No API key required)
+$('demoAiBtn').addEventListener('click', () => {
+  if (!$('code').value.trim()) {
+    $('code').value = benchmarkCode;
+  }
+  const code = $('code').value;
+  const staticIssues = runRegexEngine(code);
+  const sampleSemantic = [
+    {
+      id: "CWE-22",
+      severity: "HIGH",
+      title: "Unvalidated Path Traversal (Contextual Flow)",
+      line: 35,
+      code: 'log_path = os.path.join("/var/logs", filename) -> open(log_path, "r")',
+      desc: "User-controlled query param flows into os.path.join without canonicalization; inputs like ../../etc/passwd escape /var/logs.",
+      fix: "Resolve via os.path.realpath() and assert target.startswith('/var/logs/'), or restrict filename with an allowlist."
+    },
+    {
+      id: "CWE-306",
+      severity: "MEDIUM",
+      title: "Missing Authentication on Sensitive Endpoints",
+      line: 26,
+      code: '@app.route("/run_ping", methods=["POST"])',
+      desc: "Command execution and file-read endpoints lack authentication/authorization decorators or rate limits.",
+      fix: "Enforce JWT/session verification middleware and strict RBAC checks before executing handler logic."
+    }
+  ];
+  const existingLines = new Set(staticIssues.map(s => s.line));
+  currentFindings = [...sampleSemantic.filter(x => !existingLines.has(x.line)), ...staticIssues];
+  updateView();
+  $('engineStatus').textContent = "Demo SLM Audit (No Key)";
+});
 
 // Rule Scan Action
 $('scanBtn').addEventListener('click', () => {
